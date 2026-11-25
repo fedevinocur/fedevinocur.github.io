@@ -18,7 +18,10 @@
         // site (change of language, back from a film), where the films must stay still.
         try {
           var n = performance.getEntriesByType('navigation')[0];
-          var inside = document.referrer && new URL(document.referrer).origin === location.origin;
+          // fedevinocur.com/ only sends you on to your language: arriving from it still counts as
+          // a fresh arrival (25/11/2026, without this the first visit had no flash).
+          var from = document.referrer ? new URL(document.referrer) : null;
+          var inside = from && from.origin === location.origin && from.pathname !== '/';
           if (n && (n.type === 'reload' || (n.type === 'navigate' && !inside))) d.classList.add('fresh');
         } catch (e) {}
         try {
